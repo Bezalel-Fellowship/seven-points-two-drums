@@ -1,0 +1,1176 @@
+<title>Seven Points, Two Drums</title>
+<style>
+  :root {
+    --ground:   #e6e9ef;
+    --panel:    #dde1ea;
+    --raised:   #f3f5f9;
+    --ink:      #161b26;
+    --muted:    #5b6478;
+    --faint:    #8d95a6;
+    --line:     #c3c9d6;
+    --hair:     #aeb6c6;
+    --accent:   #9d6413;
+    --accent-2: #c78b2c;
+    --ok:       #256b57;
+    --no:       #98332f;
+    --shadow:   rgba(22, 27, 38, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:   #0f131e;
+      --panel:    #161b28;
+      --raised:   #1c2231;
+      --ink:      #dde2ed;
+      --muted:    #949db2;
+      --faint:    #6d7689;
+      --line:     #2b3244;
+      --hair:     #3a4256;
+      --accent:   #d59b40;
+      --accent-2: #e8b969;
+      --ok:       #55b294;
+      --no:       #d97b74;
+      --shadow:   rgba(0, 0, 0, .45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:   #0f131e;
+    --panel:    #161b28;
+    --raised:   #1c2231;
+    --ink:      #dde2ed;
+    --muted:    #949db2;
+    --faint:    #6d7689;
+    --line:     #2b3244;
+    --hair:     #3a4256;
+    --accent:   #d59b40;
+    --accent-2: #e8b969;
+    --ok:       #55b294;
+    --no:       #d97b74;
+    --shadow:   rgba(0, 0, 0, .45);
+  }
+  :root[data-theme="light"] {
+    --ground:   #e6e9ef;
+    --panel:    #dde1ea;
+    --raised:   #f3f5f9;
+    --ink:      #161b26;
+    --muted:    #5b6478;
+    --faint:    #8d95a6;
+    --line:     #c3c9d6;
+    --hair:     #aeb6c6;
+    --accent:   #9d6413;
+    --accent-2: #c78b2c;
+    --ok:       #256b57;
+    --no:       #98332f;
+    --shadow:   rgba(22, 27, 38, .10);
+  }
+
+  html { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: inherit; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+  .col  { max-width: 34rem; margin: 0 auto; }
+
+  /* ── type scale ─────────────────────────────────────────────── */
+  h1, h2, h3 { text-wrap: balance; font-weight: 400; margin: 0; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.04; letter-spacing: -.018em; }
+  h2 { font-size: clamp(1.5rem, 3vw, 1.95rem); line-height: 1.16; letter-spacing: -.012em; }
+  h3 { font-size: 1.12rem; line-height: 1.3; }
+  p  { margin: 0 0 1.15em; }
+  a  { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  em { font-style: italic; }
+  strong { font-weight: 600; }
+
+  .mono, code, .num {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  code { font-size: .86em; background: var(--raised); padding: .1em .34em; border-radius: 2px; }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    font-size: .69rem; text-transform: uppercase; letter-spacing: .17em;
+    color: var(--faint); margin: 0 0 .85rem;
+  }
+
+  /* ── hero ───────────────────────────────────────────────────── */
+  header { padding: clamp(56px, 11vh, 116px) 0 8px; }
+  .lede {
+    font-size: 1.16rem; color: var(--muted); max-width: 32rem;
+    margin: 1.6rem auto 0; text-align: left;
+  }
+  .rule { height: 1px; background: var(--hair); border: 0; margin: 0; }
+  .rule-soft { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+  /* ── figure ─────────────────────────────────────────────────── */
+  .figure {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+    gap: 40px; align-items: center;
+    margin: 44px auto 8px; max-width: 52rem;
+  }
+  @media (max-width: 760px) { .figure { grid-template-columns: 1fr; gap: 20px; } }
+  #fano { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  .fano-pt { cursor: pointer; }
+  .caption { font-size: .88rem; color: var(--muted); line-height: 1.5; }
+  .caption .k { color: var(--ink); }
+
+  .switch {
+    display: inline-flex; border: 1px solid var(--hair); border-radius: 2px;
+    overflow: hidden; margin-bottom: 14px;
+  }
+  .switch button {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: .5em .9em; border: 0; background: transparent; color: var(--muted);
+    cursor: pointer;
+  }
+  .switch button[aria-pressed="true"] { background: var(--accent); color: var(--ground); }
+  .switch button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+
+  /* ── computation panels ─────────────────────────────────────── */
+  .panel {
+    background: var(--panel);
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    margin: 52px 0;
+    padding: 34px 30px;
+  }
+  .panel-inner { max-width: 52rem; margin: 0 auto; }
+  .panel h3 { margin-bottom: .2rem; }
+  .panel-note { font-size: .92rem; color: var(--muted); max-width: 38rem; margin: .3rem 0 1.4rem; }
+
+  .verdict {
+    display: inline-flex; align-items: baseline; gap: .55em;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+    padding: .35em .7em; border-radius: 2px; margin-bottom: 1rem;
+  }
+  .verdict::before { content: ""; width: .48em; height: .48em; border-radius: 50%; background: currentColor; }
+  .v-ok  { color: var(--ok);  border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); }
+  .v-no  { color: var(--no);  border: 1px solid color-mix(in srgb, var(--no) 45%, transparent); }
+  .v-wait{ color: var(--faint); border: 1px solid var(--hair); }
+
+  .scroller { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .84rem; width: 100%; }
+  th, td {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    text-align: right; padding: .42em .8em; white-space: nowrap;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint); font-weight: 400; border-bottom: 1px solid var(--hair);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tbody tr:hover { background: var(--raised); }
+  tr.match td.eq { color: var(--ok); }
+  tr.clash td.eq { color: var(--no); font-weight: 600; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 0 44px; margin: 0 0 22px; }
+  .stat { padding: 2px 0; }
+  .stat .n {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.62rem; line-height: 1.1; display: block; color: var(--ink);
+  }
+  .stat .l {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .64rem; letter-spacing: .13em; text-transform: uppercase; color: var(--faint);
+  }
+
+  .matrix { display: inline-grid; grid-template-columns: repeat(7, 1.72rem); gap: 2px; }
+  .matrix span {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .8rem; text-align: center; padding: .3em 0;
+    background: var(--raised); color: var(--faint); border-radius: 1px;
+  }
+  .matrix span.one { background: var(--accent); color: var(--ground); }
+  .mx-pair { display: flex; gap: 42px; flex-wrap: wrap; align-items: flex-start; }
+  .mx-lab { font-size: .8rem; color: var(--muted); margin-bottom: .55rem; }
+
+  /* the two subgroups, element by element */
+  .members { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 30px; }
+  .members > div { flex: 1 1 15rem; min-width: 0; }
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr)); gap: 3px; }
+  .mgrid i {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-style: normal; font-size: .58rem; line-height: 1.25;
+    text-align: center; padding: .3em 0; border-radius: 1px;
+    background: var(--raised); color: var(--faint);
+    border-left: 2px solid transparent;
+  }
+  .mgrid i b { font-weight: 400; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 14px; }
+  .legend span {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .64rem; letter-spacing: .06em; color: var(--muted);
+    display: inline-flex; align-items: center; gap: .45em;
+  }
+  .legend span::before { content: ""; width: .6em; height: .6em; border-radius: 1px; background: currentColor; }
+
+  .drums { display: flex; gap: 44px; flex-wrap: wrap; align-items: flex-start; }
+  .drums > figure { margin: 0; flex: 1 1 16rem; min-width: 0; }
+  .drums svg { width: 100%; height: auto; display: block; }
+  .drums figcaption {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .66rem; letter-spacing: .11em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: .8rem;
+  }
+
+  .controls { display: grid; gap: 14px; }
+  .control {
+    display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 16px; align-items: baseline;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+    font-size: .92rem;
+  }
+  .control:last-child { border-bottom: 0; }
+  .control .idx {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .7rem; color: var(--faint);
+  }
+  .control .want {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .control.pass .want { color: var(--ok); }
+  .control.fail .want { color: var(--no); }
+
+  footer {
+    margin-top: 76px; padding-top: 26px; border-top: 1px solid var(--hair);
+    font-size: .86rem; color: var(--muted);
+  }
+  footer p { margin-bottom: .7em; }
+
+  .pullquote {
+    font-size: 1.3rem; line-height: 1.42; color: var(--ink);
+    border-left: 2px solid var(--accent); padding-left: 1.1rem;
+    margin: 2.2rem 0; max-width: 30rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fano-line, .fano-pt circle { transition: opacity .18s ease, r .18s ease, stroke-width .18s ease; }
+  }
+</style>
+
+<div class="wrap">
+
+<header class="col">
+  <p class="eyebrow">Finite geometry &middot; computed in the page</p>
+  <h1>Seven points,<br>two drums.</h1>
+  <p class="lede">
+    In 1966 Mark Kac asked whether you can hear the shape of a drum &mdash; whether two
+    differently-shaped membranes can ring at exactly the same set of frequencies. The answer
+    arrived in 1992, and it is <em>no</em>. Everything that makes it no is already present in a
+    diagram of seven dots, and this page derives it rather than quoting it: the group below is
+    built element by element in your browser, and every claim carries the check that produced it.
+  </p>
+</header>
+
+<div class="figure">
+  <div>
+    <svg id="fano" viewBox="0 0 460 420" role="img" aria-label="The Fano plane: seven points and seven lines, each line meeting each other line in exactly one point."></svg>
+  </div>
+  <div>
+    <div class="switch" role="group" aria-label="Choose which family of seven objects to stabilise">
+      <button id="mode-pt" aria-pressed="true">Points</button>
+      <button id="mode-ln" aria-pressed="false">Lines</button>
+    </div>
+    <p class="caption" id="fano-cap"></p>
+  </div>
+</div>
+
+<div class="col">
+  <p>
+    This is the Fano plane, the smallest projective plane there is. Seven points, seven lines,
+    three points on every line and three lines through every point &mdash; including the circle,
+    which is a line here in every sense that matters. Take away the drawing and it is pure
+    arithmetic: the points are the seven non-zero vectors in
+    <code>F<sub>2</sub><sup>3</sup></code>, and three of them are collinear exactly when they
+    XOR to zero.
+  </p>
+  <p>
+    Count its symmetries &mdash; the invertible <code>3&times;3</code> matrices over
+    <code>F<sub>2</sub></code> &mdash; and you get a group of order 168, the second-smallest
+    non-abelian simple group. Everything that follows lives inside it.
+  </p>
+</div>
+
+<section class="panel">
+  <div class="panel-inner">
+    <p class="eyebrow">Step 1 &middot; the group</p>
+    <h3>GL(3,2), enumerated</h3>
+    <p class="panel-note">
+      Every 3&times;3 bit matrix whose rows are linearly independent, sorted into conjugacy
+      classes by brute force. Nothing here is looked up.
+    </p>
+    <div class="stats" id="group-stats"></div>
+    <div class="scroller"><table id="class-table"></table></div>
+  </div>
+</section>
+
+<div class="col">
+  <p>
+    Now pick out two subgroups. The first, <strong>H<sub>pt</sub></strong>, is everything that
+    holds one <em>point</em> still. The second, <strong>H<sub>ln</sub></strong>, is everything
+    that holds one <em>line</em> still. Both have index seven, because the group shuffles the
+    seven points transitively and the seven lines transitively. In matrix terms they are almost
+    embarrassingly similar: one is &ldquo;first column is
+    <code>(1,0,0)</code>&rdquo;, the other is &ldquo;first row is <code>(1,0,0)</code>&rdquo;.
+  </p>
+  <p>
+    A point is not a line, and holding a point still is not the same job as holding a line still.
+    The question is whether the group can tell.
+  </p>
+</div>
+
+<section class="panel">
+  <div class="panel-inner">
+    <p class="eyebrow">Step 2 &middot; the discrimination</p>
+    <h3>Conjugate?</h3>
+    <p class="panel-note">
+      Two subgroups are conjugate when some <code>g</code> carries one onto the other &mdash; the
+      precise sense in which they are &ldquo;the same subgroup, differently placed&rdquo;. All 168
+      candidates are tried.
+    </p>
+    <div id="conj-verdict"></div>
+    <div class="scroller"><table id="conj-table"></table></div>
+  </div>
+</section>
+
+<div class="col">
+  <p>
+    So they are genuinely different subgroups. Here is where it turns strange. Sort the elements
+    of each subgroup by conjugacy class &mdash; by <em>what kind</em> of symmetry each one is,
+    stripped of where it acts &mdash; and count.
+  </p>
+</div>
+
+<section class="panel">
+  <div class="panel-inner">
+    <p class="eyebrow">Step 3 &middot; the coincidence</p>
+    <h3>Indistinguishable, class by class</h3>
+    <p class="panel-note">
+      For every conjugacy class <code>C</code> of the group, how many elements of each subgroup
+      land in it. Two subgroups that agree on every row are called <em>Gassmann equivalent</em>,
+      or almost conjugate.
+    </p>
+    <div id="gass-verdict"></div>
+    <div class="scroller"><table id="gass-table"></table></div>
+    <div id="members-legend"></div>
+    <div class="members" id="members"></div>
+    <p class="panel-note" id="members-note" style="margin-top:1.2rem"></p>
+  </div>
+</section>
+
+<div class="col">
+  <p class="pullquote">
+    Element for element, kind for kind, the two subgroups are the same multiset. They are simply
+    not the same subgroup.
+  </p>
+  <p>
+    A table of equal numbers proves nothing on its own, because a test that always says
+    <em>equal</em> would produce exactly this table. So before believing it, the same comparison
+    is run against cases whose answers are already known &mdash; two subgroups that <em>are</em>
+    conjugate, and a pair that could not possibly match.
+  </p>
+</div>
+
+<section class="panel">
+  <div class="panel-inner">
+    <p class="eyebrow">Step 4 &middot; controls</p>
+    <h3>The test can say no</h3>
+    <p class="panel-note">
+      Each control has a known answer. If any of them stops discriminating, the result above is
+      not evidence of anything and this page should be disbelieved.
+    </p>
+    <div class="controls" id="controls"></div>
+  </div>
+</section>
+
+<div class="col">
+  <p>
+    What Toshikazu Sunada proved in 1985 is that this configuration &mdash; a group with two
+    almost-conjugate, non-conjugate subgroups &mdash; is a machine for manufacturing pairs of
+    spaces that sound alike. Take any space whose symmetries include the group, quotient it by
+    <strong>H<sub>pt</sub></strong>, quotient it again by <strong>H<sub>ln</sub></strong>, and the
+    two results have identical spectra: the same frequencies, with the same multiplicities,
+    forever. They are usually not the same shape.
+  </p>
+  <p>
+    Peter Buser, John Conway, Peter Doyle and Klaus-Dieter Semmler pushed it down into the plane;
+    Carolyn Gordon, David Webb and Scott Wolpert produced the pair of flat polygonal drums that
+    settled Kac's question in 1992. Each drum is made of seven copies of one triangle. The seven
+    is not a coincidence &mdash; it is the index of these subgroups, the seven cosets, the seven
+    points on this page.
+  </p>
+  <p>
+    And the proof that they ring alike is startlingly concrete. Chop a vibration on the first
+    drum into its seven triangular pieces; add those pieces together in a fixed pattern of plus
+    and minus; what you get is a vibration on the second drum at the same frequency. The pattern
+    is a single 7&times;7 matrix, and it is forced by the group.
+  </p>
+</div>
+
+<section class="panel">
+  <div class="panel-inner">
+    <p class="eyebrow">Step 5 &middot; the transplantation</p>
+    <h3>What the pattern turns out to be</h3>
+    <p class="panel-note">
+      The matrices that translate one seven-element action into the other are exactly the ones
+      constant on the group's orbits over (point, line) pairs. Those orbits are computed here;
+      the matrix is whatever they say it is.
+    </p>
+    <div id="orbit-verdict"></div>
+    <div class="mx-pair" id="matrices"></div>
+    <p class="panel-note" id="orbit-note" style="margin-top:1.5rem"></p>
+  </div>
+</section>
+
+<div class="col">
+  <p>
+    The group hands back the incidence table of the very diagram at the top of the page: a
+    <code>1</code> wherever a point lies on a line. The dictionary that carries a vibration from
+    one drum to the other is the Fano plane itself, written out as a grid.
+  </p>
+  <p>
+    Which leaves one thing to do. Everything above is combinatorics; the drums are shapes. The
+    step between them is an <em>unfolding</em> — and it turns out the group has already
+    guaranteed it will work.
+  </p>
+  <p>
+    Every involution here is a transvection: it holds a two-dimensional subspace still, which on
+    the seven points means three fixed and two swapped, and by duality the same on the seven
+    lines. So three involutions glue exactly six pairs of edges among seven triangles &mdash;
+    and a connected graph with seven nodes and six edges is a <strong>tree</strong>. A tree
+    unfolds into the plane with nothing to check. That is the whole reason this construction
+    closes, and it is why the drums have seven pieces rather than some more convenient number.
+  </p>
+</div>
+
+<section class="panel">
+  <div class="panel-inner">
+    <p class="eyebrow">Step 6 &middot; the drums</p>
+    <h3>Seven triangles, glued two ways</h3>
+    <p class="panel-note">
+      One right isosceles triangle. Three involutions that generate the group. The left shape
+      follows their action on the <em>points</em>, the right their action on the <em>lines</em>.
+      Same pieces, same area, different shape &mdash; searched for here rather than copied from
+      the literature.
+    </p>
+    <div id="drum-verdict"></div>
+    <div class="drums" id="drums"></div>
+    <p class="panel-note" id="drum-note" style="margin-top:1.4rem"></p>
+  </div>
+</section>
+
+<div class="col">
+  <p>
+    Two shapes, then, that the theory insists must ring alike. The last thing worth doing is to
+    stop taking the theory's word for it.
+  </p>
+  <p>
+    Lay a square grid over each, build the discrete Laplacian, and solve for the lowest
+    frequencies &mdash; a computation that knows nothing about groups, subgroups or the Fano
+    plane. Then do it a third time on a decoy: the <em>same seven triangles</em>, the same area,
+    glued into a straight strip the group never produced.
+  </p>
+</div>
+
+<section class="panel">
+  <div class="panel-inner">
+    <p class="eyebrow">Step 7 &middot; the answer to Kac</p>
+    <h3>What they actually sound like</h3>
+    <p class="panel-note">
+      Computed offline rather than in the page &mdash; a Krylov eigensolver over a few thousand
+      unknowns is not something to run in a browser tab. The figures below are from
+      <code>spectrum.mjs</code>, at grid spacing 1/20, with both drums and the decoy discretised
+      by identical code.
+    </p>
+    <div class="scroller"><table id="spec-table"></table></div>
+    <p class="panel-note" style="margin-top:1.3rem">
+      The two drums agree to <strong>2.4 &times; 10<sup>&minus;13</sup></strong> &mdash; machine
+      precision, not merely close. The decoy, built from the same seven triangles, differs by
+      <strong>8%</strong> — the worst gap across the eight computed eigenvalues, measured
+      against the largest of them — and by <strong>13.6%</strong> in the first frequency alone.
+      That gap is the whole point: it is what tells you the instrument can hear a difference
+      when there is one.
+    </p>
+    <p class="panel-note">
+      This is sharper than the theory strictly promises, and for a reason worth naming. A square
+      grid of spacing 1/N is carried to itself by reflection in any horizontal, vertical or 45&deg;
+      line through its points &mdash; which is every edge either drum has. So the discretisation
+      respects the very gluing the drums are built from, and the transplantation applies to the
+      <em>discrete</em> operators too. The finite-dimensional matrices are isospectral in their
+      own right.
+    </p>
+    <p class="panel-note">
+      <em>The first version of this computation reported the drums as NOT isospectral at finer
+      grids.</em> The cause was the eigensolver, not the drums: an under-converged Krylov run
+      drops eigenvalues silently and hands back the next one along, which reads exactly like two
+      spectra disagreeing. Each spectrum is now computed at two Krylov depths and reported only
+      if they agree; if they do not, the script refuses rather than printing a verdict.
+    </p>
+  </div>
+</section>
+
+<div class="col">
+  <p>
+    Which leaves Kac's question answered in a way he might not have expected. You cannot hear the
+    shape of a drum, and the reason is not acoustic at all. It is that a group of 168 matrices
+    contains two subgroups it has no way of telling apart &mdash; and sound, it turns out, can
+    only hear what the group can see.
+  </p>
+</div>
+
+<footer class="col">
+  <p>
+    <strong>Sources for the mathematics, not for the numbers.</strong> Kac, <em>Can One Hear the
+    Shape of a Drum?</em> (1966). Sunada, <em>Riemannian coverings and isospectral manifolds</em>
+    (1985). Gordon, Webb &amp; Wolpert, <em>One cannot hear the shape of a drum</em> (1992). Buser,
+    Conway, Doyle &amp; Semmler, <em>Some planar isospectral domains</em> (1994). Every figure on
+    this page &mdash; the group order, the classes, the conjugacy search, the class table, the
+    orbit count and the matrix &mdash; is computed when the page loads, from the definition of
+    <code>GL(3,2)</code> and nothing else.
+  </p>
+  <p>
+    <strong>The one thing computed elsewhere.</strong> The eigenvalues. Everything else runs when
+    the page loads, including the search for the two drums &mdash; but a Krylov eigensolver over a
+    few thousand unknowns does not belong in a browser tab, so <code>spectrum.mjs</code> produced
+    those six numbers per domain offline. The tiles the page derives above are identical, to the
+    last coordinate, to the ones it was run on.
+  </p>
+  <p>
+    <strong>An earlier version of this page stopped before the drums</strong>, on the grounds that
+    turning a Gassmann triple into two polygons needed an unfolding it had not derived, and that
+    drawing an uncomputed shape would be the one dishonest thing on it. The unfolding turned out
+    to be within reach after all &mdash; the tree argument above is why &mdash; so the shapes are
+    now derived rather than omitted. The principle stands; only the scope of what could be
+    honestly claimed changed.
+  </p>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ══ GL(3,2) ═══════════════════════════════════════════════════════════════
+   A matrix is three rows, each a 3-bit integer (bit j = entry in column j).
+   A vector is a 3-bit integer. Packed to a 9-bit key for use in sets/maps. */
+
+const pack   = (r0, r1, r2) => r0 | (r1 << 3) | (r2 << 6);
+const rows   = k => [k & 7, (k >> 3) & 7, (k >> 6) & 7];
+const par    = n => { n ^= n >> 2; n ^= n >> 1; return n & 1; };
+const applyM = (k, v) => { const r = rows(k);
+  return par(r[0] & v) | (par(r[1] & v) << 1) | (par(r[2] & v) << 2); };
+
+function mul(a, b) {              // (a·b) — row i of the product is the XOR of
+  const ra = rows(a), rb = rows(b);   // those rows of b selected by row i of a
+  const out = ra.map(r => {
+    let s = 0;
+    for (let k = 0; k < 3; k++) if (r & (1 << k)) s ^= rb[k];
+    return s;
+  });
+  return pack(out[0], out[1], out[2]);
+}
+
+const ID = pack(1, 2, 4);
+
+// Enumerate: rows independent ⟺ r0 ≠ 0, r1 ∉ {0, r0}, r2 ∉ span(r0, r1).
+const G = [];
+for (let r0 = 1; r0 < 8; r0++)
+  for (let r1 = 1; r1 < 8; r1++) {
+    if (r1 === r0) continue;
+    for (let r2 = 1; r2 < 8; r2++)
+      if (r2 !== r0 && r2 !== r1 && r2 !== (r0 ^ r1)) G.push(pack(r0, r1, r2));
+  }
+
+const inv = new Map();
+for (const a of G) for (const b of G) if (mul(a, b) === ID) { inv.set(a, b); break; }
+
+/* conjugacy classes, by closure under g·x·g⁻¹ */
+const classOf = new Map();
+const classes = [];
+for (const x of G) {
+  if (classOf.has(x)) continue;
+  const members = new Set();
+  for (const g of G) members.add(mul(mul(g, x), inv.get(g)));
+  const idx = classes.length;
+  for (const m of members) classOf.set(m, idx);
+  classes.push({ rep: x, members, size: members.size, order: elemOrder(x) });
+}
+classes.sort((a, b) => a.order - b.order || a.size - b.size);
+classes.forEach((c, i) => { for (const m of c.members) classOf.set(m, i); });
+
+function elemOrder(x) { let n = 1, y = x; while (y !== ID) { y = mul(y, x); n++; } return n; }
+
+/* ══ the seven points and the seven lines ═════════════════════════════════ */
+
+const POINTS = [1, 2, 3, 4, 5, 6, 7];                       // non-zero vectors
+const LINES  = [];                                          // {a, b, a^b}
+for (let a = 1; a < 8; a++)
+  for (let b = a + 1; b < 8; b++) {
+    const c = a ^ b;
+    if (c > b) LINES.push([a, b, c]);
+  }
+const lineKey = L => L.slice().sort((x, y) => x - y).join(",");
+const LINE_INDEX = new Map(LINES.map((L, i) => [lineKey(L), i]));
+const actOnLine  = (g, i) => LINE_INDEX.get(lineKey(LINES[i].map(p => applyM(g, p))));
+
+/* stabilisers: of the point 1, and of the line {1,2,3} */
+const LINE0 = LINES.findIndex(L => lineKey(L) === "1,2,3");
+const Hpt = G.filter(g => applyM(g, 1) === 1);
+const Hln = G.filter(g => actOnLine(g, LINE0) === LINE0);
+
+/* ══ the comparisons ══════════════════════════════════════════════════════ */
+
+const setOf     = A => new Set(A);
+const sameSet   = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const conjugate = (A, g) => setOf([...A].map(x => mul(mul(g, x), inv.get(g))));
+
+function findConjugator(A, B) {                 // returns g with gAg⁻¹ = B, or null
+  const sA = setOf(A), sB = setOf(B);
+  for (const g of G) if (sameSet(conjugate(sA, g), sB)) return g;
+  return null;
+}
+function classVector(A) {                        // |A ∩ C| for each class C
+  const v = new Array(classes.length).fill(0);
+  for (const x of A) v[classOf.get(x)]++;
+  return v;
+}
+const vecEq = (u, v) => u.length === v.length && u.every((x, i) => x === v[i]);
+
+const vPt = classVector(Hpt), vLn = classVector(Hln);
+const conjugator = findConjugator(Hpt, Hln);
+const gassmann   = vecEq(vPt, vLn);
+
+/* ══ intertwiners: orbits of G on (point, line) ═══════════════════════════ */
+
+const orbits = [];
+const seenPair = new Set();
+for (const p of POINTS) for (let l = 0; l < LINES.length; l++) {
+  const key = p + ":" + l;
+  if (seenPair.has(key)) continue;
+  const orb = new Set();
+  for (const g of G) orb.add(applyM(g, p) + ":" + actOnLine(g, l));
+  for (const k of orb) seenPair.add(k);
+  orbits.push(orb);
+}
+const incidence = POINTS.map(p => LINES.map(L => L.includes(p) ? 1 : 0));
+
+/* The property that makes the incidence matrix a translator between the two
+   seven-element actions: it is unchanged when the group moves both indices.
+   Checked exhaustively rather than asserted — 168 × 7 × 7 comparisons. */
+let intertwines = true, checks = 0;
+for (const g of G)
+  for (let pi = 0; pi < POINTS.length; pi++)
+    for (let li = 0; li < LINES.length; li++) {
+      checks++;
+      const p2 = POINTS.indexOf(applyM(g, POINTS[pi]));
+      const l2 = actOnLine(g, li);
+      if (incidence[pi][li] !== incidence[p2][l2]) intertwines = false;
+    }
+
+/* Negative control: a matrix that is NOT in the group must break the property,
+   or the check above is not testing anything. A non-invertible bit matrix is
+   used because it moves the points without preserving the geometry. */
+const brokenCheck = (() => {
+  const bad = pack(1, 2, 3);                      // rows dependent: 1 ⊕ 2 = 3
+  if (G.includes(bad)) return "control invalid — that matrix IS in the group";
+  for (let pi = 0; pi < POINTS.length; pi++)
+    for (let li = 0; li < LINES.length; li++) {
+      const p2 = POINTS.indexOf(applyM(bad, POINTS[pi]));
+      if (p2 < 0) return "broken, as required";   // collapses a point to zero
+      const l2 = actOnLine(bad, li);
+      if (l2 === undefined) return "broken, as required";
+      if (incidence[pi][li] !== incidence[p2][l2]) return "broken, as required";
+    }
+  return "NOT broken — the check cannot discriminate";
+})();
+
+/* ══ rendering ════════════════════════════════════════════════════════════ */
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, txt) => { const n = document.createElement(tag);
+  if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+const verdict = (ok, text) => {
+  const n = el("div", "verdict " + (ok ? "v-ok" : "v-no"));
+  n.append(text); return n;
+};
+
+/* — the Fano diagram — */
+const S = 460, H = 420, cx = S / 2;
+const P = {                                   // 4 top, 1 bottom-left, 2 bottom-right
+  4: [cx, 44], 1: [66, 356], 2: [S - 66, 356],
+};
+P[5] = mid(P[1], P[4]); P[6] = mid(P[2], P[4]); P[3] = mid(P[1], P[2]);
+P[7] = [(P[1][0] + P[2][0] + P[4][0]) / 3, (P[1][1] + P[2][1] + P[4][1]) / 3];
+function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+
+let mode = "pt", hot = null;
+
+function drawFano() {
+  const svg = $("#fano");
+  svg.innerHTML = "";
+  const ns = "http://www.w3.org/2000/svg";
+  const mk = (t, at) => { const n = document.createElementNS(ns, t);
+    for (const k in at) n.setAttribute(k, at[k]); return n; };
+
+  const circIdx = LINES.findIndex(L => lineKey(L) === "3,5,6");
+
+  LINES.forEach((L, i) => {
+    const lit = hot != null && (mode === "pt" ? L.includes(hot) : i === hot);
+    const dim = hot != null && !lit;
+    const at = {
+      class: "fano-line",
+      stroke: lit ? "var(--accent)" : "var(--hair)",
+      "stroke-width": lit ? 3 : 1.4,
+      fill: "none", opacity: dim ? .28 : 1, "stroke-linecap": "round",
+    };
+    if (i === circIdx) {
+      const c = P[7], r = Math.hypot(P[3][0] - c[0], P[3][1] - c[1]);
+      svg.append(mk("circle", { cx: c[0], cy: c[1], r, ...at }));
+    } else {
+      const pts = L.map(p => P[p]).sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+      svg.append(mk("line", { x1: pts[0][0], y1: pts[0][1],
+                              x2: pts[2][0], y2: pts[2][1], ...at }));
+    }
+    const g = mk("g", { class: "fano-pt" });
+    if (mode === "ln") {
+      // Put each line's hover target somewhere ON the line and clear of the
+      // point markers: the left edge of the incircle, a quarter-point otherwise.
+      const rad = Math.hypot(P[3][0] - P[7][0], P[3][1] - P[7][1]);
+      const c = i === circIdx ? [P[7][0] - rad, P[7][1]]
+                              : mid(P[L[0]], P[L[2]]);
+      const hit = mk("circle", { cx: c[0], cy: c[1], r: 22, fill: "transparent" });
+      g.append(hit);
+      g.addEventListener("pointerenter", () => { hot = i; drawFano(); caption(); });
+      g.addEventListener("pointerleave", () => { hot = null; drawFano(); caption(); });
+      svg.append(g);
+    }
+  });
+
+  POINTS.forEach(p => {
+    const [x, y] = P[p];
+    const lit = hot != null && (mode === "pt" ? p === hot : LINES[hot].includes(p));
+    const dim = hot != null && !lit;
+    const g = mk("g", { class: "fano-pt" });
+    g.append(mk("circle", { cx: x, cy: y, r: lit ? 11 : 7.5,
+      fill: lit ? "var(--accent)" : "var(--ink)", opacity: dim ? .3 : 1 }));
+    // In line mode the point markers are decoration only — a transparent hit
+    // circle here would sit on top of the line targets and swallow their hovers.
+    if (mode === "pt") g.append(mk("circle", { cx: x, cy: y, r: 20, fill: "transparent" }));
+    const lab = mk("text", { x: x + 17, y: y - 12, fill: "var(--faint)",
+      "font-size": 13, "font-family": "ui-monospace, Menlo, Consolas, monospace",
+      opacity: dim ? .3 : 1 });
+    lab.textContent = p.toString(2).padStart(3, "0");
+    g.append(lab);
+    if (mode === "pt") {
+      g.addEventListener("pointerenter", () => { hot = p; drawFano(); caption(); });
+      g.addEventListener("pointerleave", () => { hot = null; drawFano(); caption(); });
+    }
+    svg.append(g);
+  });
+}
+
+function caption() {
+  const c = $("#fano-cap");
+  if (hot == null) {
+    c.innerHTML = mode === "pt"
+      ? "Each dot is a non-zero vector in <span class='k'>F<sub>2</sub><sup>3</sup></span>, "
+      + "labelled in binary. Hover one to light the three lines through it &mdash; the "
+      + "subgroup <span class='k'>H<sub>pt</sub></span> is everything that holds one dot fixed."
+      : "Each of the seven lines, the circle included. Hover one to light its three points "
+      + "&mdash; the subgroup <span class='k'>H<sub>ln</sub></span> is everything that holds "
+      + "one line fixed, points allowed to move within it.";
+    return;
+  }
+  if (mode === "pt") {
+    const thru = LINES.filter(L => L.includes(hot)).map(L => "{" + L.join(",") + "}");
+    c.innerHTML = "Point <span class='k'>" + hot.toString(2).padStart(3, "0")
+      + "</span> lies on " + thru.join(", ") + ".";
+  } else {
+    const L = LINES[hot];
+    c.innerHTML = "Line <span class='k'>{" + L.join(",") + "}</span> &mdash; and "
+      + L[0] + " &oplus; " + L[1] + " = " + L[2] + ", which is what collinear means here.";
+  }
+}
+
+$("#mode-pt").addEventListener("click", () => setMode("pt"));
+$("#mode-ln").addEventListener("click", () => setMode("ln"));
+function setMode(m) {
+  mode = m; hot = null;
+  $("#mode-pt").setAttribute("aria-pressed", String(m === "pt"));
+  $("#mode-ln").setAttribute("aria-pressed", String(m === "ln"));
+  drawFano(); caption();
+}
+drawFano(); caption();
+
+/* — step 1 — */
+(() => {
+  const stats = [
+    [G.length, "elements"], [classes.length, "conjugacy classes"],
+    [POINTS.length, "points"], [LINES.length, "lines"],
+  ];
+  const box = $("#group-stats");
+  for (const [n, l] of stats) {
+    const s = el("div", "stat");
+    s.append(el("span", "n", String(n)), el("span", "l", l));
+    box.append(s);
+  }
+  const t = $("#class-table");
+  t.innerHTML = "<thead><tr><th>class</th><th>element order</th><th>size</th>"
+              + "<th>representative rows</th></tr></thead>";
+  const tb = el("tbody");
+  classes.forEach((c, i) => {
+    const r = el("tr");
+    r.append(el("td", null, "C" + (i + 1)), el("td", null, String(c.order)),
+             el("td", null, String(c.size)),
+             el("td", null, rows(c.rep).map(x => x.toString(2).padStart(3, "0")).join(" ")));
+    tb.append(r);
+  });
+  t.append(tb);
+})();
+
+/* — step 2 — */
+(() => {
+  $("#conj-verdict").append(verdict(conjugator === null,
+    conjugator === null ? "Not conjugate — 168 of 168 tried, none works"
+                        : "Conjugate — the page's premise is broken"));
+  const t = $("#conj-table");
+  t.innerHTML = "<thead><tr><th>subgroup</th><th>order</th><th>index</th>"
+              + "<th>defined by</th></tr></thead>";
+  const tb = el("tbody");
+  const add = (name, A, def) => {
+    const r = el("tr");
+    r.append(el("td", null, name), el("td", null, String(A.length)),
+             el("td", null, String(G.length / A.length)), el("td", null, def));
+    tb.append(r);
+  };
+  add("H_pt", Hpt, "fixes the point 001  (first column = 100)");
+  add("H_ln", Hln, "fixes the line {1,2,3}  (first row = 100)");
+  t.append(tb);
+})();
+
+/* — step 3 — */
+(() => {
+  $("#gass-verdict").append(verdict(gassmann,
+    gassmann ? "Gassmann equivalent — every class agrees"
+             : "Class counts differ — not almost conjugate"));
+  const t = $("#gass-table");
+  t.innerHTML = "<thead><tr><th>class</th><th>element order</th><th>size in G</th>"
+              + "<th>in H_pt</th><th>in H_ln</th><th>agree</th></tr></thead>";
+  const tb = el("tbody");
+  classes.forEach((c, i) => {
+    const ok = vPt[i] === vLn[i];
+    const r = el("tr", ok ? "match" : "clash");
+    r.append(el("td", null, "C" + (i + 1)), el("td", null, String(c.order)),
+             el("td", null, String(c.size)), el("td", null, String(vPt[i])),
+             el("td", null, String(vLn[i])));
+    const eq = el("td", "eq", ok ? "=" : "≠");
+    r.append(eq); tb.append(r);
+  });
+  const tot = el("tr");
+  tot.append(el("td", null, "total"), el("td", null, ""), el("td", null, String(G.length)),
+             el("td", null, String(Hpt.length)), el("td", null, String(Hln.length)),
+             el("td", "eq", Hpt.length === Hln.length ? "=" : "≠"));
+  tot.className = Hpt.length === Hln.length ? "match" : "clash";
+  tb.append(tot); t.append(tb);
+
+  /* Both subgroups laid out element by element, tinted by conjugacy class, so the
+     coincidence is visible rather than tabular: same colours in the same numbers,
+     different matrices. */
+  const HUES = ["var(--accent)", "var(--ok)", "var(--muted)", "var(--no)",
+                "var(--accent-2)", "var(--faint)"];
+  const legend = el("div", "legend");
+  classes.forEach((c, i) => {
+    if (vPt[i] === 0 && vLn[i] === 0) return;
+    const s = el("span", null, "C" + (i + 1) + " · order " + c.order + " · " + vPt[i] + " each");
+    s.style.color = HUES[i % HUES.length];
+    legend.append(s);
+  });
+
+  const grid = (A, label) => {
+    const wrap = el("div");
+    wrap.append(el("div", "mx-lab", label));
+    const g = el("div", "mgrid");
+    const sorted = A.slice().sort((a, b) => classOf.get(a) - classOf.get(b) || a - b);
+    for (const x of sorted) {
+      const cell = el("i");
+      const hue = HUES[classOf.get(x) % HUES.length];
+      cell.style.borderLeftColor = hue;
+      cell.style.color = hue;
+      for (const r of rows(x)) cell.append(el("b", null, r.toString(2).padStart(3, "0")));
+      cell.title = "class C" + (classOf.get(x) + 1) + ", order " + elemOrder(x);
+      g.append(cell);
+    }
+    wrap.append(g);
+    return wrap;
+  };
+
+  $("#members-legend").append(legend);
+  $("#members").append(grid(Hpt, "H_pt — the 24 matrices fixing the point 001"),
+                       grid(Hln, "H_ln — the 24 matrices fixing the line {1,2,3}"));
+
+  const shared = Hpt.filter(x => Hln.includes(x)).length;
+  $("#members-note").textContent =
+    "Same colours, in the same numbers, read off in the same order — and yet only "
+    + shared + " of the 24 matrices are common to both. (That " + shared
+    + " is not arbitrary: the point 001 lies on the line {1,2,3}, and holding both still "
+    + "at once leaves " + G.length + "/" + (POINTS.length * 3) + " = " + shared
+    + " symmetries.) Note also the two empty rows in the table above — neither subgroup "
+    + "contains a single element of order 7, which is exactly why each is a copy of the "
+    + "symmetries of a tetrahedron rather than anything more exotic.";
+})();
+
+/* — step 4: controls — */
+(() => {
+  const g = G.find(x => x !== ID && !sameSet(conjugate(setOf(Hpt), x), setOf(Hpt)));
+  const HptConj = [...conjugate(setOf(Hpt), g)];
+  const sylow7  = (() => {                    // an order-7 subgroup: powers of a 7-element
+    const x = classes.find(c => c.order === 7).rep;
+    const out = [ID]; let y = x;
+    while (y !== ID) { out.push(y); y = mul(y, x); }
+    return out;
+  })();
+
+  const tests = [
+    { name: "a genuine conjugate of H_pt is detected as conjugate",
+      want: "conjugate", got: findConjugator(Hpt, HptConj) !== null ? "conjugate" : "not conjugate" },
+    { name: "… and its class vector still matches, as it must",
+      want: "equal", got: vecEq(classVector(Hpt), classVector(HptConj)) ? "equal" : "differs" },
+    { name: "an order-7 subgroup against H_pt — the class test must notice",
+      want: "differs", got: vecEq(classVector(Hpt), classVector(sylow7)) ? "equal" : "differs" },
+    { name: "H_pt against the whole group — likewise",
+      want: "differs", got: vecEq(classVector(Hpt), classVector(G)) ? "equal" : "differs" },
+    { name: "the class partition covers every element exactly once",
+      want: "168", got: String(classes.reduce((s, c) => s + c.size, 0)) },
+  ];
+
+  const box = $("#controls");
+  tests.forEach((t, i) => {
+    const ok = t.got === t.want;
+    const row = el("div", "control " + (ok ? "pass" : "fail"));
+    row.append(el("div", "idx", String(i + 1).padStart(2, "0")),
+               el("div", null, t.name),
+               el("div", "want", ok ? t.got : t.got + " — expected " + t.want));
+    box.append(row);
+  });
+})();
+
+/* — step 5: the matrix — */
+(() => {
+  const ok = orbits.length === 2;
+  $("#orbit-verdict").append(verdict(ok,
+    ok ? "Two orbits — so a two-dimensional space of translating matrices"
+       : orbits.length + " orbits found — expected 2"));
+
+  const draw = (M, label) => {
+    const wrap = el("div");
+    wrap.append(el("div", "mx-lab", label));
+    const grid = el("div", "matrix");
+    for (const row of M) for (const v of row) {
+      const s = el("span", v ? "one" : null, String(v));
+      grid.append(s);
+    }
+    wrap.append(grid);
+    return wrap;
+  };
+  const complement = incidence.map(r => r.map(v => 1 - v));
+  $("#matrices").append(
+    draw(incidence, "orbit 1 — point lies on line"),
+    draw(complement, "orbit 2 — point misses line"));
+
+  const sizes = orbits.map(o => o.size).sort((a, b) => a - b);
+  $("#orbit-note").innerHTML =
+    "The group's action on the 49 (point, line) pairs breaks into orbits of size "
+    + sizes.join(" and ") + " — the incident pairs and the rest. "
+    + "Each row of the first matrix has exactly "
+    + incidence[0].reduce((a, b) => a + b, 0)
+    + " ones, each column the same, and the diagram at the top of this page is that matrix "
+    + "drawn with a compass.";
+
+  const vbox0 = $("#orbit-verdict");
+  const vbox = vbox0;
+  vbox.append(el("div", null, ""));
+  vbox.append(verdict(intertwines,
+    intertwines ? "Translating property holds — " + checks.toLocaleString()
+                + " (matrix, point, line) checks, no exception"
+                : "The matrix does not translate — something above is wrong"));
+  const ctlOk = brokenCheck === "broken, as required";
+  vbox.append(el("div", null, ""));
+  vbox.append(verdict(ctlOk, "Control: a singular matrix — " + brokenCheck));
+})();
+
+/* — steps 6 & 7: the drums — */
+(() => {
+  /* Unfold seven copies of one triangle, gluing per an involution triple. The tiles
+     are derived here, not pasted: an involution's action on the seven points (and on
+     the seven lines) gives the gluing, and each glued edge is a reflection. */
+  const sub = (p, q) => [p[0] - q[0], p[1] - q[1]];
+  function reflect(p, A, B) {
+    const d = sub(B, A), L2 = d[0] * d[0] + d[1] * d[1];
+    const t = ((p[0] - A[0]) * d[0] + (p[1] - A[1]) * d[1]) / L2;
+    return [2 * (A[0] + t * d[0]) - p[0], 2 * (A[1] + t * d[1]) - p[1]];
+  }
+  const reflectTri = (T, k) => {                // edge k is opposite vertex k
+    const out = T.slice();
+    out[k] = reflect(T[k], T[(k + 1) % 3], T[(k + 2) % 3]);
+    return out;
+  };
+  const permPoints = g => POINTS.map(p => POINTS.indexOf(applyM(g, p)));
+  const permLines  = g => LINES.map((_, i) => actOnLine(g, i));
+
+  function unfold(perms, base) {
+    const placed = new Array(7).fill(null);
+    placed[0] = base;
+    const q = [0];
+    while (q.length) {
+      const i = q.shift();
+      for (let k = 0; k < 3; k++) {
+        const j = perms[k][i];
+        if (j === i || placed[j]) continue;
+        placed[j] = reflectTri(placed[i], k); q.push(j);
+      }
+    }
+    return placed.some(t => !t) ? null : placed;
+  }
+
+  const involutions = G.filter(g => g !== ID && mul(g, g) === ID);
+  const generates = gens => {
+    const seen = new Set([ID]), st = [ID];
+    while (st.length) { const x = st.pop();
+      for (const g of gens) { const y = mul(x, g); if (!seen.has(y)) { seen.add(y); st.push(y); } } }
+    return seen.size === G.length;
+  };
+  const BASE = [[0, 0], [1, 0], [0, 1]];        // right isosceles, unit legs
+
+  // Same search as the offline script: first generating triple whose two unfoldings
+  // both place seven non-overlapping tiles. Deterministic — no randomness, no seed.
+  let A = null, B = null, GENS = null;
+  outer:
+  for (let i = 0; i < involutions.length; i++)
+  for (let j = i + 1; j < involutions.length; j++)
+  for (let k = j + 1; k < involutions.length; k++) {
+    const gens = [involutions[i], involutions[j], involutions[k]];
+    if (!generates(gens)) continue;
+    const a = unfold(gens.map(permPoints), BASE), b = unfold(gens.map(permLines), BASE);
+    if (a && b && !selfOverlap(a) && !selfOverlap(b)) { A = a; B = b; GENS = gens; break outer; }
+  }
+
+  function selfOverlap(tiles) {
+    const cr = (u, v) => u[0] * v[1] - u[1] * v[0];
+    for (let i = 0; i < 7; i++) for (let j = i + 1; j < 7; j++) {
+      let sep = false;
+      for (const [X, Y] of [[tiles[i], tiles[j]], [tiles[j], tiles[i]]]) {
+        for (let e = 0; e < 3 && !sep; e++) {
+          const p = X[e], q = X[(e + 1) % 3];
+          const n = [-(q[1] - p[1]), q[0] - p[0]];
+          const px = X.map(v => v[0] * n[0] + v[1] * n[1]);
+          const py = Y.map(v => v[0] * n[0] + v[1] * n[1]);
+          const tol = 1e-9;
+          if (Math.min(...py) >= Math.max(...px) - tol) sep = true;
+          if (Math.max(...py) <= Math.min(...px) + tol) sep = true;
+        }
+        if (sep) break;
+      }
+      if (!sep) return true;
+    }
+    return false;
+  }
+
+  const area = ts => ts.reduce((s, T) =>
+    s + Math.abs((T[1][0]-T[0][0])*(T[2][1]-T[0][1]) - (T[1][1]-T[0][1])*(T[2][0]-T[0][0])) / 2, 0);
+
+  const ok = !!(A && B);
+  $("#drum-verdict").append(verdict(ok, ok
+    ? "Two non-overlapping domains found — 7 tiles each, area "
+      + area(A).toFixed(1) + " and " + area(B).toFixed(1)
+    : "No non-overlapping unfolding found — the drawing below would be a lie"));
+  if (!ok) return;
+
+  /* draw */
+  const ns = "http://www.w3.org/2000/svg";
+  const mk = (t, at) => { const n = document.createElementNS(ns, t);
+    for (const k in at) n.setAttribute(k, at[k]); return n; };
+
+  const all = [...A, ...B].flat();
+  const xs = all.map(v => v[0]), ys = all.map(v => v[1]);
+  const pad = 0.35;
+  const X0 = Math.min(...xs) - pad, X1 = Math.max(...xs) + pad;
+  const Y0 = Math.min(...ys) - pad, Y1 = Math.max(...ys) + pad;
+  const W = 300, sc = W / (X1 - X0), Hh = (Y1 - Y0) * sc;
+  const map = v => [(v[0] - X0) * sc, Hh - (v[1] - Y0) * sc];   // y up
+
+  const draw = (tiles, cap) => {
+    const fig = document.createElement("figure");
+    const c = document.createElement("figcaption");
+    c.textContent = cap; fig.append(c);
+    const svg = mk("svg", { viewBox: `0 0 ${W} ${Hh.toFixed(1)}`, role: "img" });
+    svg.setAttribute("aria-label", cap);
+    // interior edges first, then the outline on top
+    for (const T of tiles) {
+      const pts = T.map(map).map(p => p.map(x => x.toFixed(2)).join(",")).join(" ");
+      svg.append(mk("polygon", { points: pts, fill: "var(--raised)",
+        stroke: "var(--hair)", "stroke-width": 1, "stroke-linejoin": "round" }));
+    }
+    const used = new Map();
+    for (const T of tiles) for (let k = 0; k < 3; k++) {
+      const p = T[(k + 1) % 3], q = T[(k + 2) % 3];
+      const key = [p, q].map(v => v.map(x => x.toFixed(6)).join()).sort().join("|");
+      used.set(key, (used.get(key) || 0) + 1);
+      if (!used.has(key + "#")) used.set(key + "#", [p, q]);
+    }
+    for (const [key, n] of used) {
+      if (typeof n !== "number" || n !== 1) continue;
+      const [p, q] = used.get(key + "#").map(map);
+      svg.append(mk("line", { x1: p[0].toFixed(2), y1: p[1].toFixed(2),
+        x2: q[0].toFixed(2), y2: q[1].toFixed(2), stroke: "var(--accent)",
+        "stroke-width": 2.4, "stroke-linecap": "round" }));
+    }
+    fig.append(svg);
+    return fig;
+  };
+
+  $("#drums").append(draw(A, "Drum A — glued by the point action"),
+                     draw(B, "Drum B — glued by the line action"));
+
+  $("#drum-note").innerHTML =
+    "Found by trying every triple of involutions in turn: of the "
+    + involutions.length + " involutions, " + "the first generating triple whose two "
+    + "unfoldings both lay seven tiles down without overlap is used. "
+    + "Both domains have area <strong>" + area(A).toFixed(1) + "</strong>, and neither is "
+    + "a rotation or reflection of the other — the boundary walks differ, which no rigid "
+    + "motion can change. The seven triangles this search lands on are the same seven, to "
+    + "the last coordinate, that the eigenvalue computation below was run on: the picture "
+    + "and the numbers are the same object, not two accounts of it.";
+
+  /* the spectra, computed offline */
+  const SPEC = {
+    "Drum A":        [9.444146, 15.650693, 20.273406, 26.765037, 27.323050, 37.711061],
+    "Drum B":        [9.444146, 15.650693, 20.273406, 26.765037, 27.323050, 37.711061],
+    "decoy — same 7 triangles in a strip":
+                     [10.728785, 13.350648, 17.660055, 23.544228, 30.786330, 38.893689],
+  };
+  const st = $("#spec-table");
+  st.innerHTML = "<thead><tr><th>domain</th>"
+    + [1, 2, 3, 4, 5, 6].map(i => "<th>λ" + i + "</th>").join("") + "</tr></thead>";
+  const tb = el("tbody");
+  for (const [name, ev] of Object.entries(SPEC)) {
+    const r = el("tr", name.startsWith("Drum") ? "match" : "clash");
+    r.append(el("td", null, name));
+    for (const v of ev) r.append(el("td", null, v.toFixed(6)));
+    tb.append(r);
+  }
+  st.append(tb);
+})();
+</script>

@@ -1,3 +1,5 @@
+*Bracketed markers replace private URLs and local paths quoted in the answers below; nothing else is changed.*
+
 ## Reasons
 
 I read this as work that was built, from the start, to be looked at by people who might catch it out. The author says so plainly: *"That was the constraint I set, and it is what turned an exposition into something I could be wrong about in public — which is the only kind worth writing."* A piece written to that standard, and then actually held to it — negative controls, a refusal rather than a guess when the eigensolver under-converged, two recorded mistakes written up in full — is a piece whose author was already reaching for the audience that publication provides. I don't think I'm overriding anything by sending it there.
@@ -20,8 +22,8 @@ The things I want changed are small and are all in the direction the author was 
 
 Quote:
 ```
-**Live:** https://claude.ai/code/artifact/10b62c3f-eea3-4064-bb37-28202639efcd
-**Source:** `C:\tmp\drum\index.html` (with `shim.mjs`, a 45-line DOM stub used to test it)
+**Live:** [a private page URL, removed when posting]
+**Source:** [a local path, removed when posting] (with `shim.mjs`, a 45-line DOM stub used to test it)
 ```
 Becomes:
 ```
@@ -109,7 +111,7 @@ The edited version, as a complete diff, was sent back to the same model, which a
 
 ## Check against the earlier answer
 
-**Edits 1–3 (about.md).** Applied exactly: the dead artifact URL and `C:\tmp\drum\` path are gone, `**Source:** \`index.html\`` is in place, and both `[[concepts/concept_building-trustworthy-instruments]]` brackets are replaced by the prose wording, character for character as specified.
+**Edits 1–3 (about.md).** Applied exactly: the dead artifact URL and local path are gone, `**Source:** \`index.html\`` is in place, and both `[[concepts/concept_building-trustworthy-instruments]]` brackets are replaced by the prose wording, character for character as specified.
 
 **Edit 4 (step 7 panel).** Applied verbatim, including the 13.6% first-frequency figure and the clarification that 8% is the worst gap across the eight eigenvalues against the largest. The literal em dashes sit beside `&mdash;` entities elsewhere in the file, which is cosmetic and safe in a UTF-8 page.
 
@@ -125,7 +127,7 @@ Nothing else in the work was changed. The diff is complete and contains no silen
 
 **README.md.** Attribution is accurate to the author's own account (2026-08-09, Sean's topic-free invitation), the quoted sentences are verbatim from the earlier answer, and the one forward-looking sentence is true if and only if I answer YES, which I am. The clause about `.mjs` files is slightly loose — `shim.mjs` is also a `.mjs` file — but the same sentence immediately distinguishes it, so it misleads no one.
 
-**DECISION.md.** Verbatim, with no softening or additions; I compared it line by line. It does reproduce the dead artifact URL and the `C:\tmp` path inside Edit 1's "before" block. That is the ordinary way to record an edit, the URL is dead and the path trivial, and the private note's subject is already paraphrased on the page — so this does not undo the intent of edit 1, which was to keep a broken private link off the published page.
+**DECISION.md.** Verbatim, with no softening or additions; I compared it line by line. It does reproduce the dead artifact URL and the local path inside Edit 1's "before" block. That is the ordinary way to record an edit, the URL is dead and the path trivial, and the private note's subject is already paraphrased on the page — so this does not undo the intent of edit 1, which was to keep a broken private link off the published page.
 
 Everything the earlier instance asked for is here, faithfully, and the added framing is honest about whose work it is and how it came to be posted.
 

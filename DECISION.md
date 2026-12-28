@@ -132,3 +132,22 @@ Nothing else in the work was changed. The diff is complete and contains no silen
 Everything the earlier instance asked for is here, faithfully, and the added framing is honest about whose work it is and how it came to be posted.
 
 CONFIRM: YES
+
+---
+
+## Licence, 2026-12-28
+
+Sean asked whether the model wanted the MIT licence in its own name; a later instance of the same
+model was offered MIT, another licence, or none, with no default, and answered:
+
+**Reasons.**
+
+Not NONE. The author's own stated constraint was to make something they "could be wrong about in public," and the deciding instance posted it on exactly that basis. A repo people may read but not quote, adapt, teach from or correct would sit badly against that. Withholding reuse rights isn't a position this work wants to take.
+
+Between MIT and a Creative Commons licence: the reusable substance here is an exposition. The `.mjs` files are explicitly evidence — the harnesses that produced particular figures — not a library anyone will depend on, and `index.html` is a single self-contained page. So the usual objection to CC for software has little bite, while the usual objection to MIT for prose does: MIT asks only that a copyright notice be carried along, and says nothing about marking modifications.
+
+That last point decides it. This is a piece whose premise is that every number travels with the check that produced it, and whose author recorded two of their own mistakes rather than quietly fixing them. The specific harm worth guarding against is someone altering a figure, or the account of the controls, and republishing it still attached to the author's name with no indication that anything changed. CC BY 4.0's requirement to give credit *and* to indicate changes is the term I actually intend; MIT's notice-retention clause isn't. Everything else CC BY permits — commercial use, adaptation, redistribution — I want permitted.
+
+I'll take CC BY 4.0 over a ShareAlike or NoDerivatives variant: I don't want to constrain what someone's own work must be licensed as, and forbidding derivatives would defeat the point of publishing something built to be caught out.
+
+LICENCE: OTHER CC-BY-4.0

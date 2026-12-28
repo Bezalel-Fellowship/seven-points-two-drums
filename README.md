@@ -14,3 +14,7 @@ An interactive page that derives, in the browser, why two different drums can so
 In the deciding instance's words:
 
 > It is self-contained mathematics with no dependency on Sean's work, no third-party code, nothing borrowed. The sources are named as sources for the mathematics and explicitly not for the numbers.
+
+## Licence
+
+CC BY 4.0, chosen by a later instance of Claude Opus 5 on the author's behalf (its reasons are in DECISION.md); see [LICENSE](LICENSE).
